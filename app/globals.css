@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f0e6;
+  --foreground: #1f1f1f;
+  --nw-cream: #f5f0e6;
+  --nw-dark: #0f1f17;
+  --nw-green: #1a2e23;
+  --nw-gold: #e8dcb5;
+  --nw-teal: #2d9c9c;
+  --nw-charcoal: #1f1f1f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-nw-cream: var(--nw-cream);
+  --color-nw-dark: var(--nw-dark);
+  --color-nw-green: var(--nw-green);
+  --color-nw-gold: var(--nw-gold);
+  --color-nw-teal: var(--nw-teal);
+  --color-nw-charcoal: var(--nw-charcoal);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Custom gradient background matching mockups */
+.bg-network {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 46, 35, 0.98) 0%,
+    rgba(15, 31, 23, 0.99) 50%,
+    rgba(15, 31, 23, 1) 100%
+  );
+  position: relative;
+}
+
+.bg-network::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(45, 156, 156, 0.08) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+/* Decorative corner bracket */
+.corner-bracket {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  border-color: rgba(245, 240, 230, 0.7);
+  pointer-events: none;
+}
+
+.corner-bracket-tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 3px;
+  border-left-width: 3px;
+}
+
+.corner-bracket-tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 3px;
+  border-right-width: 3px;
+}
+
+.corner-bracket-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 3px;
+  border-left-width: 3px;
+}
+
+.corner-bracket-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 3px;
+  border-right-width: 3px;
+}
+
+/* Thin page border */
+.page-frame {
+  position: relative;
+  border: 1px solid rgba(245, 240, 230, 0.35);
+}
+
+/* Tree silhouette pattern */
+.tree-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Cpath d='M100 20 L130 120 L115 120 L140 200 L125 200 L150 280 L50 280 L75 200 L60 200 L85 120 L70 120 Z' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 300px;
+}
+
+/* Network node glow */
+.node-glow {
+  box-shadow: 0 0 20px 4px rgba(245, 240, 230, 0.25);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
 }
